@@ -22,14 +22,42 @@
                     "value": "São alunos com duas ou mais fases de atraso e acima dos dois cortes. As fases 7 e 5 concentram 54 dos 139 casos.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#345360",
+                      "fontSize": "13pt",
+                      "color": "#DFDCE4",
                       "fontWeight": "normal"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

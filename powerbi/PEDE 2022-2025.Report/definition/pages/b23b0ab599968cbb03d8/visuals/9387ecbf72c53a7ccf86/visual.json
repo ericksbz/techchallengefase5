@@ -22,14 +22,42 @@
                     "value": "O IDA mediano caiu de 6,75 em 2024 para 6,15 em 2025. O cálculo considera as notas disponíveis.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#345360",
+                      "fontSize": "13pt",
+                      "color": "#DFDCE4",
                       "fontWeight": "normal"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

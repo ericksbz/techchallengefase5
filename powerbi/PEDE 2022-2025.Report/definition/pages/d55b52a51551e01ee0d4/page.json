@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "d55b52a51551e01ee0d4",
+  "displayName": "03 · Engajamento",
+  "displayOption": "FitToPage",
+  "width": 1440,
+  "height": 810
+}

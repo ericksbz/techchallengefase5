@@ -1,6 +1,6 @@
 # Datathon FIAP · Passos Mágicos · PEDE 2022–2025
 
-Como evoluíram a aprendizagem e a defasagem dos alunos da Passos Mágicos? Esta análise responde às 11 perguntas da Fase 5 com 4.092 registros aluno-edição. O painel resume os resultados em três páginas. O relatório HTML detalha os cálculos, as limitações e as tabelas que sustentam cada resposta.
+Como evoluíram a aprendizagem e a defasagem dos alunos da Passos Mágicos? Esta análise responde às 11 perguntas da Fase 5 com 4.092 registros aluno-edição. O Power BI reúne 15 páginas: uma visão executiva, três páginas de síntese e uma página de detalhe para cada pergunta. O relatório HTML detalha os cálculos, as limitações e as tabelas que sustentam cada resposta.
 
 ## Baixar e abrir a entrega
 
@@ -11,7 +11,7 @@ Como evoluíram a aprendizagem e a defasagem dos alunos da Passos Mágicos? Esta
 
 ## Como interpretar o painel
 
-Selecione a aba pelo nome no rodapé do Power BI. Cada gráfico usa o recorte indicado no título e no texto ao lado. As contagens anuais descrevem os alunos avaliados em cada edição. Uma pessoa pode aparecer em mais de um ano.
+Comece pela **Visão executiva**. Os seis cartões resumem 2025, incluindo 281 alunos sinalizados pela regra principal e 139 pela revisão complementar. No menu **Explorar as 11 perguntas**, use **Ctrl + clique** em um botão no Power BI Desktop para abrir a pergunta. Cada página numerada de 01 a 11 contém a resposta, um gráfico, uma tabela e uma nota de interpretação. Para voltar ao menu, use **Ctrl + clique** em **← Visão executiva**. As três abas de síntese também podem ser selecionadas pelo nome no rodapé. Cada gráfico usa o recorte indicado no título e no texto ao lado. As contagens anuais descrevem os alunos avaliados em cada edição. Uma pessoa pode aparecer em mais de um ano.
 
 | Aba | Perguntas | O que observar |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ A primeira conferência imprime a distribuição de IDA por ano e fase. A segund
 | Local | Conteúdo |
 | --- | --- |
 | [docs/](docs/) | Enunciado original do Datathon. |
-| [powerbi/](powerbi/) | Projeto Power BI com as três páginas e o modelo semântico. |
+| [powerbi/](powerbi/) | Projeto Power BI com as 15 páginas e o modelo semântico de 22 tabelas. |
 | [resultados_pede/](resultados_pede/) | Relatório HTML e tabelas agregadas prontas para consulta. |
 | [analise_pede.py](analise_pede.py) e [relatorio_pede.py](relatorio_pede.py) | Processamento da planilha e geração do relatório. |
 | [sql/](sql/) e [referencias/](referencias/) | Consultas SQLite usadas pelos scripts e distribuições de referência das perguntas 1 e 2. |

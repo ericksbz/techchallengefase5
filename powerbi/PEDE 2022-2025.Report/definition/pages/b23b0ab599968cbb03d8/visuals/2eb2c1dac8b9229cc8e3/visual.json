@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "2eb2c1dac8b9229cc8e3",
   "position": {
-    "x": 28,
-    "y": 8,
-    "width": 1384,
-    "height": 100,
-    "z": 8,
-    "tabOrder": 36
+    "x": 30,
+    "y": 12,
+    "width": 1160,
+    "height": 94,
+    "z": 12,
+    "tabOrder": 42
   },
   "visual": {
     "visualType": "textbox",
@@ -22,8 +22,8 @@
                     "value": "Como evoluíram a defasagem e a aprendizagem?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "23pt",
-                      "color": "#163D51",
+                      "fontSize": "22pt",
+                      "color": "#FFFFFF",
                       "fontWeight": "bold"
                     }
                   }
@@ -35,14 +35,42 @@
                     "value": "Passos Mágicos · PEDE 2022–2025 · 4.092 registros aluno-edição. Cada ano representa os alunos avaliados naquela edição.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
-                      "color": "#395660",
+                      "fontSize": "12pt",
+                      "color": "#D8D3DE",
                       "fontWeight": "normal"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

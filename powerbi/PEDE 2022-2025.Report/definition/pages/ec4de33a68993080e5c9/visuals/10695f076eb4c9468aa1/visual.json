@@ -22,14 +22,42 @@
                     "value": "Entre os 296 alunos com duas ou mais fases de atraso, 109 tinham IPP de até 7. Entre os 350 em dia, 65 atendiam ao mesmo corte.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#345360",
+                      "fontSize": "13pt",
+                      "color": "#DFDCE4",
                       "fontWeight": "normal"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

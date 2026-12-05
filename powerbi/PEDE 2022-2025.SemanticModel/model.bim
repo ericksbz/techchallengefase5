@@ -1,0 +1,1422 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "pt-BR",
+    "sourceQueryCulture": "pt-BR",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "P01",
+        "description": "1. Alunos com duas ou mais fases de atraso",
+        "columns": [
+          {
+            "name": "Edição",
+            "dataType": "string",
+            "sourceColumn": "[Categoria]",
+            "sortByColumn": "Ordem",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Valor",
+            "dataType": "int64",
+            "sourceColumn": "[Valor]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Ordem",
+            "dataType": "int64",
+            "sourceColumn": "[Ordem]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Alunos (P01)",
+            "expression": "SELECTEDVALUE('P01'[Valor])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Duas ou mais fases de atraso",
+            "expression": "CALCULATE(MAX(P01[Valor]), P01[Edição] = \"2025\")",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "P01",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Categoria\", STRING, \"Valor\", INTEGER, \"Ordem\", INTEGER, {{\"2022\", 191, 0}, {\"2023\", 144, 1}, {\"2024\", 93, 2}, {\"2025\", 296, 3}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "P02",
+        "description": "2. Desempenho acadêmico por edição",
+        "columns": [
+          {
+            "name": "Edição",
+            "dataType": "string",
+            "sourceColumn": "[Categoria]",
+            "sortByColumn": "Ordem",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Valor",
+            "dataType": "double",
+            "sourceColumn": "[Valor]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Ordem",
+            "dataType": "int64",
+            "sourceColumn": "[Ordem]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "IDA mediano (P02)",
+            "expression": "SELECTEDVALUE('P02'[Valor])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "IDA mediano",
+            "expression": "CALCULATE(MAX(P02[Valor]), P02[Edição] = \"2025\")",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "P02",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Categoria\", STRING, \"Valor\", DOUBLE, \"Ordem\", INTEGER, {{\"2022\", 6.3, 0}, {\"2023\", 6.8, 1}, {\"2024\", 6.75, 2}, {\"2025\", 6.15, 3}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "P03",
+        "description": "3. Engajamento e aprendizagem",
+        "columns": [
+          {
+            "name": "Edição",
+            "dataType": "string",
+            "sourceColumn": "[Categoria]",
+            "sortByColumn": "Ordem",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Valor",
+            "dataType": "double",
+            "sourceColumn": "[Valor]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Ordem",
+            "dataType": "int64",
+            "sourceColumn": "[Ordem]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Correlação de Spearman (P03)",
+            "expression": "SELECTEDVALUE('P03'[Valor])",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "P03",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Categoria\", STRING, \"Valor\", DOUBLE, \"Ordem\", INTEGER, {{\"2022\", 0.50745, 0}, {\"2023\", 0.44648, 1}, {\"2024\", 0.51681, 2}, {\"2025\", 0.59738, 3}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "P04",
+        "description": "4. Autoavaliação e desempenho em 2025",
+        "columns": [
+          {
+            "name": "Diferença entre notas",
+            "dataType": "string",
+            "sourceColumn": "[Categoria]",
+            "sortByColumn": "Ordem",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Valor",
+            "dataType": "int64",
+            "sourceColumn": "[Valor]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Ordem",
+            "dataType": "int64",
+            "sourceColumn": "[Ordem]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Alunos (P04)",
+            "expression": "SELECTEDVALUE('P04'[Valor])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Alunos avaliados",
+            "expression": "FORMAT(SUM(P04[Valor]), \"#,0\", \"pt-BR\")"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "P04",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Categoria\", STRING, \"Valor\", INTEGER, \"Ordem\", INTEGER, {{\"IAA maior por 2 ou mais\", 648, 0}, {\"Diferença menor que 2\", 401, 1}, {\"IDA maior por 2 ou mais\", 13, 2}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "P05",
+        "description": "5. Desempenho por faixa psicossocial",
+        "columns": [
+          {
+            "name": "Faixa de IPS",
+            "dataType": "string",
+            "sourceColumn": "[Categoria]",
+            "sortByColumn": "Ordem",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Valor",
+            "dataType": "double",
+            "sourceColumn": "[Valor]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Ordem",
+            "dataType": "int64",
+            "sourceColumn": "[Ordem]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "IDA mediano (P05)",
+            "expression": "SELECTEDVALUE('P05'[Valor])",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "P05",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Categoria\", STRING, \"Valor\", DOUBLE, \"Ordem\", INTEGER, {{\"Inferior\", 5.625, 0}, {\"Intermediário\", 6.23333, 1}, {\"Superior\", 6.56667, 2}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "P06",
+        "description": "6. IPP baixo por situação de atraso",
+        "columns": [
+          {
+            "name": "Situação",
+            "dataType": "string",
+            "sourceColumn": "[Categoria]",
+            "sortByColumn": "Ordem",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Valor",
+            "dataType": "int64",
+            "sourceColumn": "[Valor]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Ordem",
+            "dataType": "int64",
+            "sourceColumn": "[Ordem]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Alunos com IPP baixo (P06)",
+            "expression": "SELECTEDVALUE('P06'[Valor])",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "P06",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Categoria\", STRING, \"Valor\", INTEGER, \"Ordem\", INTEGER, {{\"1 atrás\", 87, 0}, {\"2+ atrás\", 109, 1}, {\"Adiantado\", 11, 2}, {\"Em dia\", 65, 3}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "P07",
+        "description": "7. Indicadores associados ao ponto de virada",
+        "columns": [
+          {
+            "name": "Indicador",
+            "dataType": "string",
+            "sourceColumn": "[Categoria]",
+            "sortByColumn": "Ordem",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Valor",
+            "dataType": "double",
+            "sourceColumn": "[Valor]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Ordem",
+            "dataType": "int64",
+            "sourceColumn": "[Ordem]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Correlação com IPV (P07)",
+            "expression": "SELECTEDVALUE('P07'[Valor])",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "P07",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Categoria\", STRING, \"Valor\", DOUBLE, \"Ordem\", INTEGER, {{\"IEG\", 0.59374, 0}, {\"IDA\", 0.68352, 1}, {\"IPS\", 0.36517, 2}, {\"IPP\", 0.82646, 3}, {\"IAA\", 0.19464, 4}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "P08",
+        "description": "8. Desenvolvimento por perfil de aprendizagem",
+        "columns": [
+          {
+            "name": "Perfil de IDA e IEG",
+            "dataType": "string",
+            "sourceColumn": "[Categoria]",
+            "sortByColumn": "Ordem",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Valor",
+            "dataType": "double",
+            "sourceColumn": "[Valor]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Ordem",
+            "dataType": "int64",
+            "sourceColumn": "[Ordem]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "INDE mediano (P08)",
+            "expression": "SELECTEDVALUE('P08'[Valor])",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "P08",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Categoria\", STRING, \"Valor\", DOUBLE, \"Ordem\", INTEGER, {{\"Ambos acima\", 8, 0}, {\"Ambos baixos\", 5.89, 1}, {\"Só IDA baixo\", 6.76, 2}, {\"Só IEG baixo\", 6.86, 3}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "P09",
+        "description": "9. Alunos sinalizados pela regra principal",
+        "columns": [
+          {
+            "name": "Edição",
+            "dataType": "string",
+            "sourceColumn": "[Categoria]",
+            "sortByColumn": "Ordem",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Valor",
+            "dataType": "int64",
+            "sourceColumn": "[Valor]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Ordem",
+            "dataType": "int64",
+            "sourceColumn": "[Ordem]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Alunos sinalizados (P09)",
+            "expression": "SELECTEDVALUE('P09'[Valor])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Regra principal",
+            "expression": "CALCULATE(MAX(P09[Valor]), P09[Edição] = \"2025\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Total para revisão",
+            "expression": "[Regra principal] + [Revisão complementar]",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "P09",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Categoria\", STRING, \"Valor\", INTEGER, \"Ordem\", INTEGER, {{\"2022\", 251, 0}, {\"2023\", 251, 1}, {\"2024\", 205, 2}, {\"2025\", 281, 3}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "P10",
+        "description": "10. Mudanças de pedra em 2025",
+        "columns": [
+          {
+            "name": "Movimento",
+            "dataType": "string",
+            "sourceColumn": "[Categoria]",
+            "sortByColumn": "Ordem",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Valor",
+            "dataType": "int64",
+            "sourceColumn": "[Valor]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Ordem",
+            "dataType": "int64",
+            "sourceColumn": "[Ordem]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Alunos (P10)",
+            "expression": "SELECTEDVALUE('P10'[Valor])",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "P10",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Categoria\", STRING, \"Valor\", INTEGER, \"Ordem\", INTEGER, {{\"Desceu\", 247, 0}, {\"Mesma pedra\", 388, 1}, {\"Subiu\", 119, 2}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "P11",
+        "description": "11. Revisões adicionais por fase em 2025",
+        "columns": [
+          {
+            "name": "Fase",
+            "dataType": "string",
+            "sourceColumn": "[Categoria]",
+            "sortByColumn": "Ordem",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Valor",
+            "dataType": "int64",
+            "sourceColumn": "[Valor]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "Ordem",
+            "dataType": "int64",
+            "sourceColumn": "[Ordem]",
+            "isHidden": true,
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          }
+        ],
+        "measures": [
+          {
+            "name": "Alunos adicionais (P11)",
+            "expression": "SELECTEDVALUE('P11'[Valor])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Revisão complementar",
+            "expression": "SUM(P11[Valor])",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "P11",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Categoria\", STRING, \"Valor\", INTEGER, \"Ordem\", INTEGER, {{\"ALFA\", 6, 0}, {\"Fase 01\", 10, 1}, {\"Fase 02\", 11, 2}, {\"Fase 03\", 20, 3}, {\"Fase 04\", 13, 4}, {\"Fase 05\", 26, 5}, {\"Fase 06\", 19, 6}, {\"Fase 07\", 28, 7}, {\"Fase 08\", 6, 8}, {\"Fase 09\", 0, 9}, {\"Fase 10\", 0, 10}, {\"Fase 11\", 0, 11}})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "D01 Defasagem",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Fase",
+            "dataType": "string",
+            "sourceColumn": "[Fase]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Alunos",
+            "dataType": "int64",
+            "sourceColumn": "[Alunos]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Atraso ≥ 2",
+            "dataType": "int64",
+            "sourceColumn": "[Atraso ≥ 2]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Parcela da fase",
+            "dataType": "double",
+            "sourceColumn": "[Parcela da fase]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "D01 Defasagem",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Fase\", STRING, \"Alunos\", INTEGER, \"Atraso ≥ 2\", INTEGER, \"Parcela da fase\", DOUBLE, {{\"ALFA\", 73, 10, 0.136986301369863}, {\"Fase 01\", 118, 19, 0.16101694915254236}, {\"Fase 02\", 146, 27, 0.18493150684931506}, {\"Fase 03\", 219, 59, 0.2694063926940639}, {\"Fase 04\", 117, 45, 0.38461538461538464}, {\"Fase 05\", 107, 60, 0.5607476635514018}, {\"Fase 06\", 107, 33, 0.308411214953271}, {\"Fase 07\", 70, 35, 0.5}, {\"Fase 08\", 29, 8, 0.27586206896551724}, {\"Fase 09\", 32, 0, 0.0}, {\"Fase 10\", 14, 0, 0.0}, {\"Fase 11\", 30, 0, 0.0}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "D01 · Parcela da fase",
+            "expression": "SELECTEDVALUE('D01 Defasagem'[Parcela da fase])",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "D02 Desempenho",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Etapa 2024 → 2025",
+            "dataType": "string",
+            "sourceColumn": "[Etapa 2024 → 2025]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "IDA 2024",
+            "dataType": "double",
+            "sourceColumn": "[IDA 2024]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "IDA 2025",
+            "dataType": "double",
+            "sourceColumn": "[IDA 2025]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Variação",
+            "dataType": "double",
+            "sourceColumn": "[Variação]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "P2,5",
+            "dataType": "double",
+            "sourceColumn": "[P2,5]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "P97,5",
+            "dataType": "double",
+            "sourceColumn": "[P97,5]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "D02 Desempenho",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Etapa 2024 → 2025\", STRING, \"IDA 2024\", DOUBLE, \"IDA 2025\", DOUBLE, \"Variação\", DOUBLE, \"P2,5\", DOUBLE, \"P97,5\", DOUBLE, {{\"1 → 2\", 7.25000, 5.75000, -1.50000, -1.95000, -1.00000}, {\"2 → 3\", 6.50000, 5.65000, -0.85000, -1.40000, -0.20000}, {\"3 → 4\", 5.00000, 5.66667, 0.66667, -0.13333, 1.10000}, {\"4 → 5\", 5.66667, 5.30000, -0.36667, -1.43333, 0.20000}, {\"5 → 6 e 7\", 6.75000, 6.76667, 0.01667, -0.66667, 0.75000}, {\"6 → 8 e 9\", 7.33333, 6.93333, -0.40000, -1.10000, 0.16667}, {\"7 exceto 7E → 10\", 7.50000, 6.35000, -1.15000, -1.88333, 0.28333}, {\"ALFA → ALFA e 1\", 7.75000, 6.75000, -1.00000, -1.65000, -0.40000}, {\"7E → Casa Mágica\", 6.81667, 7.35000, 0.53333, -0.06667, 4.61792}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "D02 · Variação",
+            "expression": "SELECTEDVALUE('D02 Desempenho'[Variação])",
+            "formatString": "0.00"
+          }
+        ]
+      },
+      {
+        "name": "D03 Engajamento",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Faixa de IEG",
+            "dataType": "string",
+            "sourceColumn": "[Faixa de IEG]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Alunos",
+            "dataType": "int64",
+            "sourceColumn": "[Alunos]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "IDA válidos",
+            "dataType": "int64",
+            "sourceColumn": "[IDA válidos]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "IDA mediano",
+            "dataType": "double",
+            "sourceColumn": "[IDA mediano]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "IPV válidos",
+            "dataType": "int64",
+            "sourceColumn": "[IPV válidos]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "IPV mediano",
+            "dataType": "double",
+            "sourceColumn": "[IPV mediano]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "D03 Engajamento",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Faixa de IEG\", STRING, \"Alunos\", INTEGER, \"IDA válidos\", INTEGER, \"IDA mediano\", DOUBLE, \"IPV válidos\", INTEGER, \"IPV mediano\", DOUBLE, {{\"Inferior\", 277, 277, 4.26667, 277, 6.20000}, {\"Intermediário\", 498, 498, 6.34167, 479, 7.50000}, {\"Superior\", 287, 287, 7.40000, 276, 8.50000}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "D03 · IDA mediano",
+            "expression": "SELECTEDVALUE('D03 Engajamento'[IDA mediano])",
+            "formatString": "0.00"
+          }
+        ]
+      },
+      {
+        "name": "D04 Autoavaliação",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Fase",
+            "dataType": "string",
+            "sourceColumn": "[Fase]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Pares válidos",
+            "dataType": "int64",
+            "sourceColumn": "[Pares válidos]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "IAA maior ≥ 2",
+            "dataType": "int64",
+            "sourceColumn": "[IAA maior ≥ 2]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "IDA maior ≥ 2",
+            "dataType": "int64",
+            "sourceColumn": "[IDA maior ≥ 2]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Parcela com IAA maior ≥ 2",
+            "dataType": "double",
+            "sourceColumn": "[Parcela com IAA maior ≥ 2]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "D04 Autoavaliação",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Fase\", STRING, \"Pares válidos\", INTEGER, \"IAA maior ≥ 2\", INTEGER, \"IDA maior ≥ 2\", INTEGER, \"Parcela com IAA maior ≥ 2\", DOUBLE, {{\"ALFA\", 73, 46, 2, 0.6301369863013698630136986301}, {\"Fase 01\", 118, 56, 1, 0.4745762711864406779661016949}, {\"Fase 02\", 146, 108, 2, 0.7397260273972602739726027397}, {\"Fase 03\", 219, 161, 1, 0.7351598173515981735159817352}, {\"Fase 04\", 117, 72, 1, 0.6153846153846153846153846154}, {\"Fase 05\", 107, 78, 0, 0.7289719626168224299065420561}, {\"Fase 06\", 107, 62, 4, 0.5794392523364485981308411215}, {\"Fase 07\", 70, 26, 0, 0.3714285714285714285714285714}, {\"Fase 08\", 29, 15, 1, 0.5172413793103448275862068966}, {\"Fase 09\", 32, 10, 1, 0.3125}, {\"Fase 10\", 14, 6, 0, 0.4285714285714285714285714286}, {\"Fase 11\", 30, 8, 0, 0.2666666666666666666666666667}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "D04 · Parcela com IAA maior ≥ 2",
+            "expression": "SELECTEDVALUE('D04 Autoavaliação'[Parcela com IAA maior ≥ 2])",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "D05 Psicossocial",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Edição",
+            "dataType": "string",
+            "sourceColumn": "[Edição]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Pares IDA",
+            "dataType": "int64",
+            "sourceColumn": "[Pares IDA]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "IPS × IDA",
+            "dataType": "double",
+            "sourceColumn": "[IPS × IDA]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Pares IEG",
+            "dataType": "int64",
+            "sourceColumn": "[Pares IEG]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "IPS × IEG",
+            "dataType": "double",
+            "sourceColumn": "[IPS × IEG]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "D05 Psicossocial",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Edição\", STRING, \"Pares IDA\", INTEGER, \"IPS × IDA\", DOUBLE, \"Pares IEG\", INTEGER, \"IPS × IEG\", DOUBLE, {{\"2022\", 860, 0.15761, 860, 0.09897}, {\"2023\", 931, 0.15583, 932, 0.02650}, {\"2024\", 1054, 0.00305, 1054, 0.02976}, {\"2025\", 1062, 0.19284, 1062, 0.21634}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "D05 · IPS × IDA",
+            "expression": "SELECTEDVALUE('D05 Psicossocial'[IPS × IDA])",
+            "formatString": "0.00"
+          }
+        ]
+      },
+      {
+        "name": "D06 Psicopedagogia",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Situação",
+            "dataType": "string",
+            "sourceColumn": "[Situação]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Alunos",
+            "dataType": "int64",
+            "sourceColumn": "[Alunos]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "IPP válidos",
+            "dataType": "int64",
+            "sourceColumn": "[IPP válidos]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "IPP baixo",
+            "dataType": "int64",
+            "sourceColumn": "[IPP baixo]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Parcela com IPP baixo",
+            "dataType": "double",
+            "sourceColumn": "[Parcela com IPP baixo]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "D06 Psicopedagogia",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Situação\", STRING, \"Alunos\", INTEGER, \"IPP válidos\", INTEGER, \"IPP baixo\", INTEGER, \"Parcela com IPP baixo\", DOUBLE, {{\"1 atrás\", 321, 321, 87, 0.27102803738317754}, {\"2+ atrás\", 296, 296, 109, 0.36824324324324326}, {\"Adiantado\", 95, 65, 11, 0.16923076923076924}, {\"Em dia\", 350, 350, 65, 0.18571428571428572}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "D06 · Parcela com IPP baixo",
+            "expression": "SELECTEDVALUE('D06 Psicopedagogia'[Parcela com IPP baixo])",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "D07 Ponto de virada",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Atingiu",
+            "dataType": "string",
+            "sourceColumn": "[Atingiu]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Alunos",
+            "dataType": "int64",
+            "sourceColumn": "[Alunos]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "IDA mediano",
+            "dataType": "double",
+            "sourceColumn": "[IDA mediano]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "IEG mediano",
+            "dataType": "double",
+            "sourceColumn": "[IEG mediano]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "IPV mediano",
+            "dataType": "double",
+            "sourceColumn": "[IPV mediano]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "D07 Ponto de virada",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Atingiu\", STRING, \"Alunos\", INTEGER, \"IDA mediano\", DOUBLE, \"IEG mediano\", DOUBLE, \"IPV mediano\", DOUBLE, {{\"Não\", 747, 6.00000, 8.10000, 7.25000}, {\"Sim\", 113, 7.90000, 9.20000, 8.72200}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "D07 · IEG mediano",
+            "expression": "SELECTEDVALUE('D07 Ponto de virada'[IEG mediano])",
+            "formatString": "0.00"
+          }
+        ]
+      },
+      {
+        "name": "D08 Desenvolvimento",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Perfil",
+            "dataType": "string",
+            "sourceColumn": "[Perfil]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Alunos",
+            "dataType": "int64",
+            "sourceColumn": "[Alunos]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "INDE válidos",
+            "dataType": "int64",
+            "sourceColumn": "[INDE válidos]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "INDE mediano",
+            "dataType": "double",
+            "sourceColumn": "[INDE mediano]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "IPS mediano",
+            "dataType": "double",
+            "sourceColumn": "[IPS mediano]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "IPP mediano",
+            "dataType": "double",
+            "sourceColumn": "[IPP mediano]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "D08 Desenvolvimento",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Perfil\", STRING, \"Alunos\", INTEGER, \"INDE válidos\", INTEGER, \"INDE mediano\", DOUBLE, \"IPS mediano\", DOUBLE, \"IPP mediano\", DOUBLE, {{\"Ambos acima\", 652, 652, 8.00000, 7.50000, 8.00000}, {\"Ambos baixos\", 163, 163, 5.89000, 6.30000, 6.90000}, {\"Só IDA baixo\", 103, 103, 6.76000, 7.50000, 7.10000}, {\"Só IEG baixo\", 114, 114, 6.86000, 6.90000, 7.50000}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "D08 · Alunos",
+            "expression": "SELECTEDVALUE('D08 Desenvolvimento'[Alunos])",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "D09 Priorização",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Percentil",
+            "dataType": "string",
+            "sourceColumn": "[Percentil]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Corte IDA",
+            "dataType": "double",
+            "sourceColumn": "[Corte IDA]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Corte IEG",
+            "dataType": "double",
+            "sourceColumn": "[Corte IEG]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Classificáveis",
+            "dataType": "int64",
+            "sourceColumn": "[Classificáveis]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Sinalizados",
+            "dataType": "int64",
+            "sourceColumn": "[Sinalizados]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "D09 Priorização",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Percentil\", STRING, \"Corte IDA\", DOUBLE, \"Corte IEG\", DOUBLE, \"Classificáveis\", INTEGER, \"Sinalizados\", INTEGER, {{\"20%\", 4.36667, 7.52000, 1062, 229}, {\"25%\", 4.80833, 8.00000, 1062, 281}, {\"30%\", 5.06667, 8.30000, 1062, 326}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "D09 · Sinalizados",
+            "expression": "SELECTEDVALUE('D09 Priorização'[Sinalizados])",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "D10 Pedras",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Edição",
+            "dataType": "string",
+            "sourceColumn": "[Edição]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Pares",
+            "dataType": "int64",
+            "sourceColumn": "[Pares]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Desceu",
+            "dataType": "int64",
+            "sourceColumn": "[Desceu]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Permaneceu",
+            "dataType": "int64",
+            "sourceColumn": "[Permaneceu]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Subiu",
+            "dataType": "int64",
+            "sourceColumn": "[Subiu]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Permanência",
+            "dataType": "double",
+            "sourceColumn": "[Permanência]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "D10 Pedras",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Edição\", STRING, \"Pares\", INTEGER, \"Desceu\", INTEGER, \"Permaneceu\", INTEGER, \"Subiu\", INTEGER, \"Permanência\", DOUBLE, {{\"2022\", 462, 153, 218, 91, 0.4718614718614718614718614719}, {\"2023\", 570, 139, 292, 139, 0.5122807017543859649122807018}, {\"2024\", 678, 175, 339, 164, 0.5}, {\"2025\", 754, 247, 388, 119, 0.5145888594164456233421750663}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "D10 · Permanência",
+            "expression": "SELECTEDVALUE('D10 Pedras'[Permanência])",
+            "formatString": "0.0%"
+          }
+        ]
+      },
+      {
+        "name": "D11 Revisão complementar",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Edição",
+            "dataType": "string",
+            "sourceColumn": "[Edição]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Alunos",
+            "dataType": "int64",
+            "sourceColumn": "[Alunos]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Dados insuficientes",
+            "dataType": "int64",
+            "sourceColumn": "[Dados insuficientes]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Regra principal",
+            "dataType": "int64",
+            "sourceColumn": "[Regra principal]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Adicionais",
+            "dataType": "int64",
+            "sourceColumn": "[Adicionais]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Total para revisão",
+            "dataType": "int64",
+            "sourceColumn": "[Total para revisão]",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "D11 Revisão complementar",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"Edição\", STRING, \"Alunos\", INTEGER, \"Dados insuficientes\", INTEGER, \"Regra principal\", INTEGER, \"Adicionais\", INTEGER, \"Total para revisão\", INTEGER, {{\"2022\", 860, 0, 251.00000, 97, 348.00000}, {\"2023\", 1014, 77, 251.00000, 57, 308.00000}, {\"2024\", 1156, 101, 205.00000, 46, 251.00000}, {\"2025\", 1062, 0, 281.00000, 139, 420.00000}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "D11 · Adicionais",
+            "expression": "SELECTEDVALUE('D11 Revisão complementar'[Adicionais])",
+            "formatString": "#,0"
+          }
+        ]
+      }
+    ]
+  },
+  "name": "PEDE"
+}
