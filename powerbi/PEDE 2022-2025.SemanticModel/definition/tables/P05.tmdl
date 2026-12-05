@@ -1,0 +1,31 @@
+/// 5. Desempenho por faixa psicossocial
+table P05
+	lineageTag: 29e7c65c-5649-4ad9-9f85-1ed9e7f1ab3f
+
+	measure 'IDA mediano (P05)' = SELECTEDVALUE('P05'[Valor])
+		formatString: 0.00
+		lineageTag: 13b55991-95b7-4652-9f41-9ceba8727146
+
+	column 'Faixa de IPS'
+		dataType: string
+		lineageTag: 09482b08-f508-4545-b9ae-c35a03c868a7
+		summarizeBy: none
+		sourceColumn: Categoria
+		sortByColumn: Ordem
+
+	column Valor
+		dataType: double
+		isHidden
+		lineageTag: 958c25bd-955b-484b-bc75-30bfd279a586
+		sourceColumn: Valor
+
+	column Ordem
+		dataType: int64
+		isHidden
+		lineageTag: bf548b59-715f-412c-bce8-3b5f98059207
+		sourceColumn: Ordem
+
+	partition P05 = m
+		mode: import
+		source = #table(type table [Categoria = text, Valor = number, Ordem = Int64.Type], {{"Inferior", 5.625, 0}, {"Intermediário", 6.23333, 1}, {"Superior", 6.56667, 2}})
+

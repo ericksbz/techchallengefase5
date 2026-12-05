@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "4272f5332b6fffe6ba07",
+  "position": {
+    "x": 726,
+    "y": 456,
+    "z": 456,
+    "height": 253,
+    "width": 680,
+    "tabOrder": 1182
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "P08"
+                    }
+                  },
+                  "Property": "Perfil de IDA e IEG"
+                }
+              },
+              "queryRef": "P08.Perfil de IDA e IEG",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "P08"
+                    }
+                  },
+                  "Property": "INDE mediano (P08)"
+                }
+              },
+              "queryRef": "P08.INDE mediano (P08)",
+              "displayName": "INDE mediano"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "P08"
+                  }
+                },
+                "Property": "Perfil de IDA e IEG"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'8. Desenvolvimento por perfil de aprendizagem'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+/// 7. Indicadores associados ao ponto de virada
+table P07
+	lineageTag: e5f2e6c3-6f14-4321-a1be-115c1a444fdb
+
+	measure 'Correlação com IPV (P07)' = SELECTEDVALUE('P07'[Valor])
+		formatString: 0.00
+		lineageTag: 6c00e7d9-1c70-4aea-a9ad-80b26408998b
+
+	column Indicador
+		dataType: string
+		lineageTag: 693ab839-9672-4560-a416-4ebdd8996a0c
+		summarizeBy: none
+		sourceColumn: Categoria
+		sortByColumn: Ordem
+
+	column Valor
+		dataType: double
+		isHidden
+		lineageTag: 37d576ef-3905-4817-88a0-6b7660a7ceb6
+		sourceColumn: Valor
+
+	column Ordem
+		dataType: int64
+		isHidden
+		lineageTag: 3d2c4ce7-6e20-4565-91e5-cff418011e65
+		sourceColumn: Ordem
+
+	partition P07 = m
+		mode: import
+		source = #table(type table [Categoria = text, Valor = number, Ordem = Int64.Type], {{"IEG", 0.59374, 0}, {"IDA", 0.68352, 1}, {"IPS", 0.36517, 2}, {"IPP", 0.82646, 3}, {"IAA", 0.19464, 4}})
+

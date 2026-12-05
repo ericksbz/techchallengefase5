@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "PEDE 2022-2025"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "129306e4-a496-44db-9f39-b03b58252483"
+  }
+}

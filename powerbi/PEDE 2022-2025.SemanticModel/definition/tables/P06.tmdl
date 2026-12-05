@@ -1,0 +1,31 @@
+/// 6. IPP baixo por situação de atraso
+table P06
+	lineageTag: 064c9a4c-3d78-4cf1-93e6-a8bfdf46abb4
+
+	measure 'Alunos com IPP baixo (P06)' = SELECTEDVALUE('P06'[Valor])
+		formatString: #,0
+		lineageTag: 8a1adf3c-4bd0-417c-9ce3-a5f55028e5ab
+
+	column Situação
+		dataType: string
+		lineageTag: 037437e8-841b-4ca0-b790-78a3d4e20325
+		summarizeBy: none
+		sourceColumn: Categoria
+		sortByColumn: Ordem
+
+	column Valor
+		dataType: int64
+		isHidden
+		lineageTag: e1b84ecf-8ae1-41b3-b7e3-35593f07a488
+		sourceColumn: Valor
+
+	column Ordem
+		dataType: int64
+		isHidden
+		lineageTag: 57c7ed85-1209-4f61-b68f-4998c6835aa5
+		sourceColumn: Ordem
+
+	partition P06 = m
+		mode: import
+		source = #table(type table [Categoria = text, Valor = number, Ordem = Int64.Type], {{"1 atrás", 87, 0}, {"2+ atrás", 109, 1}, {"Adiantado", 11, 2}, {"Em dia", 65, 3}})
+

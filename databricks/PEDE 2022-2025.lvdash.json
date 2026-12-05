@@ -1,0 +1,835 @@
+{
+  "datasets": [
+    {
+      "name": "p01",
+      "displayName": "Alunos com duas ou mais fases de atraso",
+      "queryLines": [
+        "SELECT categoria, valor FROM VALUES\n",
+        "  ('2022', 191),\n",
+        "  ('2023', 144),\n",
+        "  ('2024', 93),\n",
+        "  ('2025', 296)\n",
+        "AS dados(categoria, valor)"
+      ]
+    },
+    {
+      "name": "p02",
+      "displayName": "Desempenho acadêmico por edição",
+      "queryLines": [
+        "SELECT categoria, valor FROM VALUES\n",
+        "  ('2022', 6.3),\n",
+        "  ('2023', 6.8),\n",
+        "  ('2024', 6.75),\n",
+        "  ('2025', 6.15)\n",
+        "AS dados(categoria, valor)"
+      ]
+    },
+    {
+      "name": "p03",
+      "displayName": "Engajamento e aprendizagem",
+      "queryLines": [
+        "SELECT categoria, valor FROM VALUES\n",
+        "  ('2022', 0.50745),\n",
+        "  ('2023', 0.44648),\n",
+        "  ('2024', 0.51681),\n",
+        "  ('2025', 0.59738)\n",
+        "AS dados(categoria, valor)"
+      ]
+    },
+    {
+      "name": "p04",
+      "displayName": "Autoavaliação e desempenho em 2025",
+      "queryLines": [
+        "SELECT categoria, valor FROM VALUES\n",
+        "  ('IAA maior por 2 ou mais', 648),\n",
+        "  ('Diferença menor que 2', 401),\n",
+        "  ('IDA maior por 2 ou mais', 13)\n",
+        "AS dados(categoria, valor)"
+      ]
+    },
+    {
+      "name": "p05",
+      "displayName": "Desempenho por faixa psicossocial",
+      "queryLines": [
+        "SELECT categoria, valor FROM VALUES\n",
+        "  ('Inferior', 5.625),\n",
+        "  ('Intermediário', 6.23333),\n",
+        "  ('Superior', 6.56667)\n",
+        "AS dados(categoria, valor)"
+      ]
+    },
+    {
+      "name": "p06",
+      "displayName": "IPP baixo por situação de atraso",
+      "queryLines": [
+        "SELECT categoria, valor FROM VALUES\n",
+        "  ('1 atrás', 87),\n",
+        "  ('2+ atrás', 109),\n",
+        "  ('Adiantado', 11),\n",
+        "  ('Em dia', 65)\n",
+        "AS dados(categoria, valor)"
+      ]
+    },
+    {
+      "name": "p07",
+      "displayName": "Indicadores associados ao ponto de virada",
+      "queryLines": [
+        "SELECT categoria, valor FROM VALUES\n",
+        "  ('IEG', 0.59374),\n",
+        "  ('IDA', 0.68352),\n",
+        "  ('IPS', 0.36517),\n",
+        "  ('IPP', 0.82646),\n",
+        "  ('IAA', 0.19464)\n",
+        "AS dados(categoria, valor)"
+      ]
+    },
+    {
+      "name": "p08",
+      "displayName": "Desenvolvimento por perfil de aprendizagem",
+      "queryLines": [
+        "SELECT categoria, valor FROM VALUES\n",
+        "  ('Ambos acima', 8),\n",
+        "  ('Ambos baixos', 5.89),\n",
+        "  ('Só IDA baixo', 6.76),\n",
+        "  ('Só IEG baixo', 6.86)\n",
+        "AS dados(categoria, valor)"
+      ]
+    },
+    {
+      "name": "p09",
+      "displayName": "Alunos sinalizados pela regra principal",
+      "queryLines": [
+        "SELECT categoria, valor FROM VALUES\n",
+        "  ('2022', 251),\n",
+        "  ('2023', 251),\n",
+        "  ('2024', 205),\n",
+        "  ('2025', 281)\n",
+        "AS dados(categoria, valor)"
+      ]
+    },
+    {
+      "name": "p10",
+      "displayName": "Mudanças de pedra em 2025",
+      "queryLines": [
+        "SELECT categoria, valor FROM VALUES\n",
+        "  ('Desceu', 247),\n",
+        "  ('Mesma pedra', 388),\n",
+        "  ('Subiu', 119)\n",
+        "AS dados(categoria, valor)"
+      ]
+    },
+    {
+      "name": "p11",
+      "displayName": "Revisões adicionais por fase em 2025",
+      "queryLines": [
+        "SELECT categoria, valor FROM VALUES\n",
+        "  ('ALFA', 6),\n",
+        "  ('Fase 01', 10),\n",
+        "  ('Fase 02', 11),\n",
+        "  ('Fase 03', 20),\n",
+        "  ('Fase 04', 13),\n",
+        "  ('Fase 05', 26),\n",
+        "  ('Fase 06', 19),\n",
+        "  ('Fase 07', 28),\n",
+        "  ('Fase 08', 6),\n",
+        "  ('Fase 09', 0),\n",
+        "  ('Fase 10', 0),\n",
+        "  ('Fase 11', 0)\n",
+        "AS dados(categoria, valor)"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "aprendizagem",
+      "displayName": "Aprendizagem",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layout": [
+        {
+          "widget": {
+            "name": "aprendizagem_intro",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Como evoluíram a defasagem e a aprendizagem?",
+                "\n\n",
+                "Passos Mágicos · PEDE 2022–2025 · 4.092 registros aluno-edição. Cada ano representa os alunos avaliados naquela edição."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "p01_grafico",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "p01",
+                  "fields": [
+                    {
+                      "name": "categoria",
+                      "expression": "`categoria`"
+                    },
+                    {
+                      "name": "valor",
+                      "expression": "`valor`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "categoria",
+                  "displayName": "Edição",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "valor",
+                  "displayName": "Alunos",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "title": "1. Alunos com duas ou mais fases de atraso",
+                "showTitle": true,
+                "description": "Em 2025 foram 296 de 1.062 alunos. Na fase 5, foram 60 de 107.",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "p02_grafico",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "p02",
+                  "fields": [
+                    {
+                      "name": "categoria",
+                      "expression": "`categoria`"
+                    },
+                    {
+                      "name": "valor",
+                      "expression": "`valor`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "categoria",
+                  "displayName": "Edição",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "valor",
+                  "displayName": "IDA mediano",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "title": "2. Desempenho acadêmico por edição",
+                "showTitle": true,
+                "description": "O IDA mediano caiu de 6,75 em 2024 para 6,15 em 2025. O cálculo considera as notas disponíveis.",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "p03_grafico",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "p03",
+                  "fields": [
+                    {
+                      "name": "categoria",
+                      "expression": "`categoria`"
+                    },
+                    {
+                      "name": "valor",
+                      "expression": "`valor`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "categoria",
+                  "displayName": "Edição",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "valor",
+                  "displayName": "Correlação de Spearman",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "title": "3. Engajamento e aprendizagem",
+                "showTitle": true,
+                "description": "A associação entre engajamento (IEG) e desempenho (IDA) foi positiva nas quatro edições. Em 2025, chegou a 0,60.",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "p04_grafico",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "p04",
+                  "fields": [
+                    {
+                      "name": "categoria",
+                      "expression": "`categoria`"
+                    },
+                    {
+                      "name": "valor",
+                      "expression": "`valor`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "categoria",
+                  "displayName": "Diferença entre notas",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "valor",
+                  "displayName": "Alunos",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "title": "4. Autoavaliação e desempenho em 2025",
+                "showTitle": true,
+                "description": "Em 648 dos 1.062 pares, a autoavaliação superou o IDA por pelo menos dois pontos.",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 8,
+            "width": 3,
+            "height": 6
+          }
+        }
+      ]
+    },
+    {
+      "name": "indicadores",
+      "displayName": "Indicadores",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layout": [
+        {
+          "widget": {
+            "name": "indicadores_intro",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# O que os indicadores mostram em conjunto?",
+                "\n\n",
+                "Edição de 2025 · As comparações descrevem grupos avaliados no mesmo período. Os cortes por quartil incluem os empates."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "p05_grafico",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "p05",
+                  "fields": [
+                    {
+                      "name": "categoria",
+                      "expression": "`categoria`"
+                    },
+                    {
+                      "name": "valor",
+                      "expression": "`valor`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "categoria",
+                  "displayName": "Faixa de IPS",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "valor",
+                  "displayName": "IDA mediano",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "title": "5. Desempenho por faixa psicossocial",
+                "showTitle": true,
+                "description": "O IDA mediano passou de 5,63 no grupo de menor IPS para 6,57 no de maior IPS.",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "p06_grafico",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "p06",
+                  "fields": [
+                    {
+                      "name": "categoria",
+                      "expression": "`categoria`"
+                    },
+                    {
+                      "name": "valor",
+                      "expression": "`valor`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "categoria",
+                  "displayName": "Situação",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "valor",
+                  "displayName": "Alunos com IPP baixo",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "title": "6. IPP baixo por situação de atraso",
+                "showTitle": true,
+                "description": "Entre os 296 alunos com duas ou mais fases de atraso, 109 tinham IPP de até 7. Entre os 350 em dia, 65 atendiam ao mesmo corte.",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "p07_grafico",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "p07",
+                  "fields": [
+                    {
+                      "name": "categoria",
+                      "expression": "`categoria`"
+                    },
+                    {
+                      "name": "valor",
+                      "expression": "`valor`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "categoria",
+                  "displayName": "Indicador",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "valor",
+                  "displayName": "Correlação com IPV",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "title": "7. Indicadores associados ao ponto de virada",
+                "showTitle": true,
+                "description": "O indicador psicopedagógico (IPP) apresentou a maior correlação com o índice de ponto de virada (IPV), de 0,83 em 1.032 pares.",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "p08_grafico",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "p08",
+                  "fields": [
+                    {
+                      "name": "categoria",
+                      "expression": "`categoria`"
+                    },
+                    {
+                      "name": "valor",
+                      "expression": "`valor`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "categoria",
+                  "displayName": "Perfil de IDA e IEG",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "valor",
+                  "displayName": "INDE mediano",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "title": "8. Desenvolvimento por perfil de aprendizagem",
+                "showTitle": true,
+                "description": "Nas fases regulares, o INDE mediano foi 5,89 com IDA e IEG no quarto inferior e 8,00 com ambos acima do corte. Os dois indicadores compõem o INDE.",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 8,
+            "width": 3,
+            "height": 6
+          }
+        }
+      ]
+    },
+    {
+      "name": "acompanhamento",
+      "displayName": "Acompanhamento",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layout": [
+        {
+          "widget": {
+            "name": "acompanhamento_intro",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Quem precisa de revisão pedagógica?",
+                "\n\n",
+                "Em 2025, a regra principal sinalizou 281 alunos e a revisão complementar acrescentou 139. Juntos, os grupos somam **420 de 1.062 alunos (39,5%)** para análise da equipe."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "p09_grafico",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "p09",
+                  "fields": [
+                    {
+                      "name": "categoria",
+                      "expression": "`categoria`"
+                    },
+                    {
+                      "name": "valor",
+                      "expression": "`valor`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "categoria",
+                  "displayName": "Edição",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "valor",
+                  "displayName": "Alunos sinalizados",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "title": "9. Alunos sinalizados pela regra principal",
+                "showTitle": true,
+                "description": "A regra combina atraso de pelo menos uma fase com IDA ou IEG no quartil inferior da edição.",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "p10_grafico",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "p10",
+                  "fields": [
+                    {
+                      "name": "categoria",
+                      "expression": "`categoria`"
+                    },
+                    {
+                      "name": "valor",
+                      "expression": "`valor`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "categoria",
+                  "displayName": "Movimento",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "valor",
+                  "displayName": "Alunos",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "title": "10. Mudanças de pedra em 2025",
+                "showTitle": true,
+                "description": "Dos 754 alunos com pedra anterior e atual registradas, 388 permaneceram na mesma categoria.",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "p11_grafico",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "p11",
+                  "fields": [
+                    {
+                      "name": "categoria",
+                      "expression": "`categoria`"
+                    },
+                    {
+                      "name": "valor",
+                      "expression": "`valor`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "categoria",
+                  "displayName": "Fase",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "valor",
+                  "displayName": "Alunos adicionais",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "title": "11. Revisões adicionais por fase em 2025",
+                "showTitle": true,
+                "description": "São alunos com duas ou mais fases de atraso e acima dos dois cortes. As fases 7 e 5 concentram 54 dos 139 casos.",
+                "showDescription": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 3,
+            "height": 6
+          }
+        }
+      ]
+    }
+  ]
+}

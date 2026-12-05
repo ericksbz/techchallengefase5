@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "b23b0ab599968cbb03d8",
+  "displayName": "Aprendizagem",
+  "displayOption": "FitToPage",
+  "width": 1440,
+  "height": 810
+}

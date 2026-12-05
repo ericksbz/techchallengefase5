@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "5b2ac0c51ac4acc09588",
+  "position": {
+    "x": 26,
+    "y": 710,
+    "width": 680,
+    "height": 78,
+    "z": 710,
+    "tabOrder": 736
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "A associação entre engajamento (IEG) e desempenho (IDA) foi positiva nas quatro edições. Em 2025, chegou a 0,60.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12pt",
+                      "color": "#345360",
+                      "fontWeight": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

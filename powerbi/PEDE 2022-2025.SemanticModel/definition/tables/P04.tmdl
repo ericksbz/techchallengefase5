@@ -1,0 +1,31 @@
+/// 4. Autoavaliação e desempenho em 2025
+table P04
+	lineageTag: f1f67bce-b53b-4358-9515-de9bc07a9050
+
+	measure 'Alunos (P04)' = SELECTEDVALUE('P04'[Valor])
+		formatString: #,0
+		lineageTag: f002c353-fb4e-4f5e-afca-0bba43efe59d
+
+	column 'Diferença entre notas'
+		dataType: string
+		lineageTag: a154796b-ea23-4498-9778-dff85b490132
+		summarizeBy: none
+		sourceColumn: Categoria
+		sortByColumn: Ordem
+
+	column Valor
+		dataType: int64
+		isHidden
+		lineageTag: 6cc1c908-f0b5-4f73-af67-e9def97d59c7
+		sourceColumn: Valor
+
+	column Ordem
+		dataType: int64
+		isHidden
+		lineageTag: b3052268-d204-4fc6-aaca-2d9621a71870
+		sourceColumn: Ordem
+
+	partition P04 = m
+		mode: import
+		source = #table(type table [Categoria = text, Valor = number, Ordem = Int64.Type], {{"IAA maior por 2 ou mais", 648, 0}, {"Diferença menor que 2", 401, 1}, {"IDA maior por 2 ou mais", 13, 2}})
+

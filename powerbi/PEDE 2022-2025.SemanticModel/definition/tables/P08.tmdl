@@ -1,0 +1,31 @@
+/// 8. Desenvolvimento por perfil de aprendizagem
+table P08
+	lineageTag: 59681d43-8fcd-4341-8488-a9c092470525
+
+	measure 'INDE mediano (P08)' = SELECTEDVALUE('P08'[Valor])
+		formatString: 0.00
+		lineageTag: 6c4d11fe-9f41-48e3-82ef-f301fe850c23
+
+	column 'Perfil de IDA e IEG'
+		dataType: string
+		lineageTag: eea8272e-389f-4635-bc1e-e0cf8933fa16
+		summarizeBy: none
+		sourceColumn: Categoria
+		sortByColumn: Ordem
+
+	column Valor
+		dataType: double
+		isHidden
+		lineageTag: 2fdca68c-549e-482c-88ef-28d492cbba5c
+		sourceColumn: Valor
+
+	column Ordem
+		dataType: int64
+		isHidden
+		lineageTag: 7858ee04-7936-4c51-99ea-8893a787e7be
+		sourceColumn: Ordem
+
+	partition P08 = m
+		mode: import
+		source = #table(type table [Categoria = text, Valor = number, Ordem = Int64.Type], {{"Ambos acima", 8, 0}, {"Ambos baixos", 5.89, 1}, {"Só IDA baixo", 6.76, 2}, {"Só IEG baixo", 6.86, 3}})
+
